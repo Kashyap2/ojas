@@ -1,0 +1,23 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+
+GET     /                           controllers.MatchmakingController.index
+GET     /health                     controllers.MatchmakingController.health
+
+# Doctor endpoints
+GET     /api/doctors                controllers.DoctorController.list
+POST    /api/doctors                controllers.DoctorController.create
+GET     /api/doctors/:id            controllers.DoctorController.get(id: Long)
+PUT     /api/doctors/:id            controllers.DoctorController.update(id: Long)
+
+# Patient endpoints
+GET     /api/patients               controllers.PatientController.list
+POST    /api/patients               controllers.PatientController.create
+GET     /api/patients/:id           controllers.PatientController.get(id: Long)
+PUT     /api/patients/:id           controllers.PatientController.update(id: Long)
+
+# Matchmaking endpoints
+POST    /api/matches                controllers.MatchmakingController.createMatch
+GET     /api/matches/patient/:id    controllers.MatchmakingController.getPatientMatches(id: Long)
+GET     /api/matches/doctor/:id     controllers.MatchmakingController.getDoctorMatches(id: Long)
+POST    /api/matches/find           controllers.MatchmakingController.findMatches

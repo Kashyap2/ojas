@@ -1,0 +1,44 @@
+# services: - Defines two containers: database and app
+# database: - PostgreSQL container with persistent storage
+# app: - Your Scala app container, built from Dockerfile
+# depends_on: - App waits for database to start first
+# volumes: - Persists database data even if container stops
+# networks: - Creates isolated network for containers to talk
+
+services:
+  # PostgreSQL Database
+  database:
+    image: postgres:15
+    container_name: healthcare-db
+    environment:
+      POSTGRES_DB: healthcare_db
+      POSTGRES_USER: healthcare_user
+      POSTGRES_PASSWORD: healthcare_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - healthcare-network
+
+  # Your Scala Play App
+  app:
+    build: .
+    container_name: healthcare-app
+    ports:
+      - "9000:9000"
+    environment:
+      - CONFIG_RESOURCE=docker.conf
+    depends_on:
+      - database
+    networks:
+      - healthcare-network
+
+# Named volume for database persistence
+volumes:
+  postgres_data:
+
+# Network for services to communicate
+networks:
+  healthcare-network:
+    driver: bridge
